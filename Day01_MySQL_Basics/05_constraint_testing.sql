@@ -3,11 +3,17 @@ Purpose:
 Tests the constraints applied to the Department,
 Student and Course tables.
 */
+INSERT INTO department 
+(department_name, building) 
+VALUES 
+('Computer Applications', 'Block A'), 
+('Commerce', 'Block B'); 
+ 
+SELECT * FROM department; 
 
-USE college_db;
-INSERT INTO department (department_name, building)
-VALUES ('Computer Applications', 'Main Block');
-INSERT INTO course (course_code, course_name, credits, department_id)
-VALUES ('MCA101', 'Database Management Systems', 4, 1);
-SELECT * FROM department;
-SELECT * FROM course;
+INSERT INTO student 
+(student_name, email, age, admission_date, department_id) 
+VALUES 
+('Arun Kumar', 'arun@gmail.com', 21, '2026-06-01', 1); 
+ 
+SELECT * FROM student; 

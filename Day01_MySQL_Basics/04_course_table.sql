@@ -11,17 +11,16 @@ Constraints used:
 6. FOREIGN KEY
 */
 
-USE college_db;
-
 CREATE TABLE course
 (
-        course_id INT PRIMARY KEY AUTO_INCREMENT,
-        course_code VARCHAR(20) NOT NULL UNIQUE,
-        course_name VARCHAR(100) NOT NULL,
-        credits INT CHECK (credits BETWEEN 1 AND 6),
-        department_id INT NOT NULL,
-        FOREIGN KEY (department_id)
-        REFERENCES department(department_id)
-);
+    course_id       INT             AUTO_INCREMENT PRIMARY KEY,
+    course_name     VARCHAR(100)    NOT NULL,
+    course_code     VARCHAR(20)     NOT NULL UNIQUE,
+    course_duration INT             NOT NULL,
+    course_fee      DECIMAL(10,2)   NOT NULL,
+    course_status   VARCHAR(20)     DEFAULT 'Active',
 
+    CONSTRAINT chk_duration CHECK (course_duration > 0),
+    CONSTRAINT chk_fee      CHECK (course_fee >= 0)
+);
 DESCRIBE course;
